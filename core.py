@@ -46,15 +46,15 @@ def build_index(records, key):
     Target: expected O(n) time.
     """
     index = {}
-    duplicates = []
+    duplicates = set()
     for record in records:
         key_value = record[key]
         if key_value in index:
             if key_value not in duplicates:
-                duplicates.append(key_value)
+                duplicates.add(key_value)
         else:
             index[key_value] = record
-    return index, duplicates
+    return index, list(duplicates)
 
     
 
